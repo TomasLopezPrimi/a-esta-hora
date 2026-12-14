@@ -20,6 +20,11 @@ const people = [
   { name: 'Luciano Dalairac', role: 'Percusionista', image: luciano },
   { name: 'Tomás Primi', role: 'Guitarrista', image: tomas },
 ];
+
+const siteUrl = Astro.site?.toString() ?? 'https://aestahora.com.ar';
+const pageTitle = 'A esta hora';
+const pageDescription = 'Música latinoamericana.';
+const socialImage = new URL('/og-a-esta-hora.jpg', siteUrl).toString();
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -27,8 +32,23 @@ const people = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#171c16" />
-    <meta name="description" content="A esta hora. Música popular argentina y latinoamericana. Escuchá Canción para un niño en la calle y Desencuentro." />
-    <title>A esta hora</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={pageTitle} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Los tres integrantes de A esta hora compartiendo música." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <title>{pageTitle}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
