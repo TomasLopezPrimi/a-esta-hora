@@ -75,3 +75,8 @@
 @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
   .experience-cursor { display: none; }
 }
+
+/* Keep the framing and section heights when motion becomes too expensive. */
+.reduced-effects .interlude img { animation: none; }
+.reduced-effects .portrait img { transition: none; }
+.reduced-effects .portrait:hover img { transform: none; }

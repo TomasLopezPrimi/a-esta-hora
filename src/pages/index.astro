@@ -13,6 +13,7 @@ import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-500.css';
 import '../styles/global.css';
+import '../styles/music-transition.css';
 
 const people = [
   { name: 'Jazmín Azul', role: 'Cantora', image: jazmin },
@@ -57,16 +58,25 @@ const people = [
         <h1 id="hero-title"><span>A esta</span><span class="title-second">hora<span class="title-period">.</span></span></h1>
         <div class="hero-bottom">
           <p><br />Nuestra forma  <br />de estar<em> en el presente.</em></p>
-          <a href="#musica" class="listen-link"><span class="round-play" aria-hidden="true"><span class="play-triangle"></span></span><span></span></a>
+          <a href="#musica" class="listen-link" aria-labelledby="music-label">
+            <span class="round-play" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v17m-7-7 7 7 7-7" />
+              </svg>
+            </span>
+          </a>
           <span class="hero-note">Voces, cuerdas<br />y un mismo pulso.</span>
         </div>
       </section>
 
       <section class="music-section" id="musica" aria-labelledby="music-title">
-        <div class="section-intro reveal"><span class="eyebrow">Nuestra música</span><h2 id="music-title">Lo que nos pasa,<br /><em>hecho canción.</em></h2></div>
+        <div class="section-intro">
+          <span class="eyebrow" id="music-label">Nuestra música</span>
+          <h2 id="music-title"><span>Lo que nos pasa,</span><br /><em>hecho canción.</em></h2>
+        </div>
         <div class="music-layout">
-          <div class="record-image reveal"><Image src={gathering} width={1200} alt="Los tres integrantes compartiendo música en casa, con guitarra y bombo" widths={[480, 800, 1200]} sizes="(max-width: 700px) 90vw, 42vw" loading="lazy" /><span class="image-note"></span></div>
-          <div class="tracks reveal">
+          <div class="record-image"><Image src={gathering} width={1200} alt="Los tres integrantes compartiendo música en casa, con guitarra y bombo" widths={[480, 800, 1200]} sizes="(max-width: 700px) 90vw, 42vw" loading="lazy" /><span class="image-note"></span></div>
+          <div class="tracks">
             <p class="music-copy">Canciones que abrazan. Canciones que duelen.<br /></p>
             <button class="track" data-play="0" aria-label="Escuchar Canción para un niño en la calle"><span class="track-number">01</span><span class="track-title">Canción para un<br /><em>niño en la calle</em></span><span class="track-control" aria-hidden="true"><span class="play-triangle"></span></span></button>
             <button class="track" data-play="1" aria-label="Escuchar Desencuentro"><span class="track-number">02</span><span class="track-title">Desencuentro</span><span class="track-control" aria-hidden="true"><span class="play-triangle"></span></span></button>

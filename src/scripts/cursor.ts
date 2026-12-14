@@ -1,3 +1,5 @@
+import { markAnimation, reducedEffects } from './graphics';
+
 export function initCursor() {
   const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const cursor = document.createElement('div');
@@ -23,7 +25,7 @@ export function initCursor() {
   function refresh() {
     const action = target?.closest('a, button');
     const native = target?.closest('input, textarea, select, [contenteditable], [data-native-cursor]');
-    if (!enabled.matches || !target || native || action?.matches(':disabled')) {
+    if (reducedEffects || !enabled.matches || !target || native || action?.matches(':disabled')) {
       hide();
       return;
     }
@@ -43,6 +45,7 @@ export function initCursor() {
   }
 
   function render() {
+    markAnimation();
     ringX += (x - ringX) * 0.2;
     ringY += (y - ringY) * 0.2;
     ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
@@ -51,6 +54,7 @@ export function initCursor() {
   }
 
   document.addEventListener('pointermove', event => {
+    if (reducedEffects) return;
     if (event.pointerType !== 'mouse') { hide(); return; }
     x = event.clientX;
     y = event.clientY;

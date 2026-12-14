@@ -1,0 +1,137 @@
+/* The header scrolls away. Let the cream section meet the top of the viewport. */
+.music-section {
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+  padding-top: clamp(64px, 10svh, 130px);
+}
+
+.music-section .section-intro {
+  margin-bottom: clamp(40px, 8svh, 90px);
+}
+
+@media (max-width: 700px) {
+  .music-section { padding-top: clamp(44px, 7svh, 85px); }
+  .music-section .section-intro { margin-bottom: 36px; }
+  .music-section .section-intro h2 { font-size: 14.5vw; }
+  .music-section .tracks { grid-row: 1; }
+  .music-section .track-title { font-size: min(8.7vw, 34px); }
+  .music-section .track { gap: min(4vw, 18px); }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      --drift: 52%;
+      --zoom: 1.055;
+      view-timeline: --doorway block;
+      view-timeline-inset: 0px;
+    }
+
+    @media (max-width: 700px) {
+      .hero { --drift: 24%; --zoom: 1.025; }
+    }
+
+    /* Move the stage independently of the pointer transforms on the photo. */
+    .hero-stage, .hero h1, .hero-bottom {
+      animation-timeline: --doorway;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-stage {
+      transform-origin: 72% 45%;
+      animation-name: doorway-approach;
+    }
+
+    .hero h1 {
+      animation-name: doorway-fade;
+      animation-range: exit 12% exit 58%;
+    }
+
+    .hero-bottom {
+      animation-name: doorway-leave;
+      animation-range: exit 3% exit 24%;
+    }
+
+    .hero-bottom:has(:focus-visible) { animation-name: none; }
+
+    .music-section {
+      view-timeline: --paper block;
+      view-timeline-inset: 0px;
+    }
+
+    .music-section::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 calc(100% - 1px);
+      height: clamp(40px, 9.5svh, 110px);
+      pointer-events: none;
+      background: linear-gradient(to top,
+        var(--cream) 3px, #eadfc8b3 17%, #ebc48d52 38%, #efc99514 70%, transparent);
+      /* Keep the cream edge opaque until it scrolls out of view. */
+      transform-origin: center bottom;
+      animation-name: doorway-light;
+      animation-timeline: --paper;
+      animation-range: entry 0% entry 100%;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: both;
+    }
+
+    /* One timeline for the text keeps the two lines in sequence at any speed. */
+    .music-section .section-intro {
+      view-timeline: --intro block;
+      view-timeline-inset: 0px;
+    }
+
+    #music-label, #music-title span, #music-title em, .record-image, .tracks {
+      animation-name: music-enter;
+      animation-timeline: --intro;
+      animation-fill-mode: both;
+      animation-range: entry 0% entry 55%;
+    }
+
+    #music-title span, #music-title em { display: inline-block; }
+    #music-title span { animation-range: entry 10% entry 75%; }
+    #music-title em { animation-range: entry 38% entry 105%; }
+
+    .record-image, .tracks {
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% entry 52%;
+    }
+
+    .record-image { animation-name: music-photo; }
+    .tracks:focus-within { animation-name: none; }
+
+    .reduced-effects .hero :is(.hero-stage, h1, .hero-bottom),
+    .reduced-effects .music-section :is(#music-label, #music-title span, #music-title em, .record-image, .tracks) {
+      animation-name: none;
+    }
+    .reduced-effects .music-section::before {
+      animation-name: none;
+      transform: scaleY(.45);
+    }
+  }
+
+  @keyframes doorway-approach {
+    60% { transform: translateY(calc(var(--drift) * .6)) scale(var(--zoom)); }
+    to { transform: translateY(var(--drift)) scale(var(--zoom)); }
+  }
+  @keyframes doorway-fade {
+    to { opacity: 0; }
+  }
+  @keyframes doorway-leave {
+    to { opacity: 0; visibility: hidden; }
+  }
+  @keyframes doorway-light {
+    0% { transform: scaleY(0); animation-timing-function: ease-out; }
+    46% { transform: scaleY(1); }
+    100% { transform: scaleY(.45); }
+  }
+  @keyframes music-enter {
+    from { opacity: 0; transform: translateY(18px); }
+  }
+  @keyframes music-photo {
+    from { opacity: 0; transform: translateY(26px) rotate(-6deg); }
+    to { opacity: 1; transform: rotate(-3deg); }
+  }
+}

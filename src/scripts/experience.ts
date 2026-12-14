@@ -1,7 +1,9 @@
 import { initCursor } from './cursor';
+import { initGraphics, markAnimation, reducedEffects } from './graphics';
 import '../styles/experience.css';
 
 const refreshCursor = initCursor();
+initGraphics(refreshCursor);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector<HTMLElement>('.hero');
@@ -11,6 +13,11 @@ if (hero && !reducedMotion.matches && window.matchMedia('(pointer: fine)').match
   let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
   let frame = 0;
   const renderLight = () => {
+    if (reducedEffects) {
+      frame = 0;
+      return;
+    }
+    markAnimation();
     currentX += (targetX - currentX) * 0.045;
     currentY += (targetY - currentY) * 0.045;
     hero.style.setProperty('--px', currentX.toFixed(4));
@@ -21,13 +28,17 @@ if (hero && !reducedMotion.matches && window.matchMedia('(pointer: fine)').match
     else frame = 0;
   };
   hero.addEventListener('pointermove', event => {
-    if(reducedMotion.matches) return;
+    if (reducedEffects || reducedMotion.matches) return;
     const bounds = hero.getBoundingClientRect();
     targetX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
     targetY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
     if (!frame) frame = requestAnimationFrame(renderLight);
   });
-  hero.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; if (!frame) frame = requestAnimationFrame(renderLight); });
+  hero.addEventListener('pointerleave', () => {
+    if (reducedEffects || reducedMotion.matches) return;
+    targetX = targetY = 0;
+    if (!frame) frame = requestAnimationFrame(renderLight);
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } });
   reducedMotion.addEventListener('change', () => { if(reducedMotion.matches) { cancelAnimationFrame(frame); frame = 0; hero.style.cssText = ''; } });
 }

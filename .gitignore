@@ -5,3 +5,4 @@ dist/
 *.tar.gz
 docs/
 design.md
+output
